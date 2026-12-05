@@ -1,0 +1,23 @@
+playwright — system dependencies for Playwright's browsers
+
+  The libraries and fonts the browsers need are already in the image. The
+  browsers themselves are downloaded per project by your own Playwright, into
+  ~/.cache/ms-playwright (your home volume), so they persist across csb runs.
+
+  Node:
+    mise use node@lts
+    npm i -D @playwright/test
+    npx playwright install chromium      # or firefox, webkit
+
+  Python:
+    pip install playwright               # or: uv add playwright
+    playwright install chromium
+
+  Use plain `install`. `install --with-deps` and `install-deps` need root and
+  would put packages on the container's throwaway root filesystem.
+
+  Headless works out of the box. Headed mode, `codegen` and UI mode need a
+  display: enable the `gui` or `selkies` addon and run them with DISPLAY=:1.
+
+  This addon adds --shm-size=1g, since Firefox and WebKit crash on the 64 MB
+  default.
